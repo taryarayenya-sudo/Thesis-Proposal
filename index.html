@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thesis Proposal Master: Methodology & Techniques (Beginner to M.A.)</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --primary: #1f3c42;
+    --primary-light: #2d565e;
+    --accent: #b87b33;
+    --accent-soft: #fcf3e6;
+    --text: #222629;
+    --muted: #5a6268;
+    --success: #2e7d32;
+    --danger: #c62828;
+    --border: #dfd8cc;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.65; }
+  header {
+    background: linear-gradient(135deg, #162b30, #23464e);
+    color: #fff; padding: 24px 20px; text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+  }
+  header h1 { margin: 0; font-size: 1.75rem; letter-spacing: 0.4px; }
+  header p { margin: 6px 0 0; opacity: 0.92; font-size: 0.95rem; }
+  .stats-bar {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+    background: #fff; padding: 12px 16px; border-bottom: 2px solid var(--border);
+    position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .stat-pill {
+    background: var(--accent-soft); border: 1px solid #e7cfa8;
+    padding: 5px 14px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+    color: #5c3a0f;
+  }
+  .container { max-width: 1020px; margin: 24px auto; padding: 0 16px 56px; }
+  .nav-tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; justify-content: center;
+  }
+  .tab-btn {
+    padding: 10px 16px; border: 1px solid var(--primary); background: #fff;
+    color: var(--primary); border-radius: 8px; cursor: pointer; font-weight: 600;
+    transition: all 0.2s; font-size: 0.92rem;
+  }
+  .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; margin-bottom: 20px; box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    margin-top: 0; color: var(--primary); font-size: 1.38rem;
+    border-bottom: 2px solid var(--accent-soft); padding-bottom: 8px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .item-box {
+    border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: #faf8f4;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .item-box h3 { margin: 0 0 6px; color: var(--primary); font-size: 1.08rem; }
+  .badge {
+    display: inline-block; font-size: 0.74rem; padding: 3px 9px; border-radius: 6px;
+    background: var(--primary); color: #fff; margin-bottom: 8px; font-weight: 600;
+  }
+  .badge-accent { background: var(--accent); }
+  .mm { color: #363c40; font-size: 0.94rem; margin: 6px 0; }
+  .example-box {
+    background: #eef4f5; border-left: 3px solid var(--primary-light);
+    padding: 8px 12px; border-radius: 4px; font-size: 0.88rem; margin: 8px 0;
+  }
+  .phil-quote {
+    font-style: italic; background: var(--accent-soft); padding: 12px 16px;
+    border-left: 4px solid var(--accent); border-radius: 6px; margin: 12px 0;
+  }
+  .btn {
+    background: var(--primary); color: #fff; border: none; padding: 8px 15px;
+    border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
+    transition: opacity 0.2s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-accent { background: var(--accent); }
+  .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
+  textarea, select {
+    width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px;
+    font-size: 0.95rem; margin-top: 6px; margin-bottom: 12px;
+  }
+  textarea { min-height: 120px; resize: vertical; }
+  .quiz-option {
+    display: block; width: 100%; text-align: left; padding: 12px 14px;
+    margin: 8px 0; border: 1px solid var(--border); border-radius: 8px;
+    background: #faf8f4; cursor: pointer; font-size: 0.95rem; transition: 0.2s;
+  }
+  .quiz-option:hover { background: var(--accent-soft); border-color: var(--accent); }
+  .quiz-option.correct { background: #e8f5e9; border-color: var(--success); color: var(--success); font-weight: 600; }
+  .quiz-option.wrong { background: #ffebee; border-color: var(--danger); color: var(--danger); }
+  .feedback { padding: 12px 14px; border-radius: 8px; margin-top: 12px; font-size: 0.94rem; display: none; }
+  .feedback.show { display: block; background: #eef6f7; border-left: 4px solid var(--primary); }
+  .hidden { display: none; }
+  .progress-wrap { background: #e4ded3; border-radius: 999px; height: 12px; overflow: hidden; margin-top: 8px; }
+  .progress-bar { background: var(--accent); height: 100%; width: 0%; transition: width 0.3s; }
+  .cert-box {
+    border: 4px double var(--accent); background: #fffdf8; padding: 26px;
+    text-align: center; border-radius: 12px; margin-top: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏛️ Thesis Proposal Master</h1>
+  <p>Complete Research Methodology & Techniques Game (Beginner → M.A. Level) | EN / MM Bilingual</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-pill">⭐ Score: <span id="scoreDisplay">0</span></div>
+  <div class="stat-pill">💐 Bouquets: <span id="bouquetDisplay">0</span></div>
+  <div class="stat-pill">📜 Certificates: <span id="certDisplay">0</span></div>
+  <div class="stat-pill">🏆 Rank: <span id="rankDisplay">Novice Thinker</span></div>
+</div>
+
+<div class="container">
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="showTab('roadmap', this)">🗺️ Proposal Roadmap</button>
+    <button class="tab-btn" onclick="showTab('methods', this)">🔬 Research Techniques Lab</button>
+    <button class="tab-btn" onclick="showTab('writing', this)">✍️ Writing Studio</button>
+    <button class="tab-btn" onclick="showTab('quiz', this)">🧠 Quiz Arena (+5 / -2)</button>
+    <button class="tab-btn" onclick="showTab('rewards', this)">💐 Rewards & Certificate</button>
+  </div>
+
+  <!-- TAB 1: ROADMAP -->
+  <div id="tab-roadmap" class="tab-section">
+    <div class="card">
+      <h2>1. Step-by-Step Thesis Proposal Roadmap (Beginner → M.A.)</h2>
+      <div class="phil-quote">
+        “Research is formalized curiosity. It is poking and prying with a purpose.” — Zora Neale Hurston<br>
+        “သုတေသနဆိုသည်မှာ ရည်ရွယ်ချက်ရှိရှိဖြင့် စနစ်တကျ စူးစမ်းရှာဖွေခြင်း ဖြစ်သည်။”
+      </div>
+      <div class="grid" id="roadmapGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: RESEARCH METHODOLOGY & TECHNIQUES -->
+  <div id="tab-methods" class="tab-section hidden">
+    <div class="card">
+      <h2>2. Research Methodology & Techniques Explained (သုတေသန နည်းနာနှင့် တက္ကနစ်များ)</h2>
+      <p>Master each technique below and click <strong>"Mark Learned (+15 pts)"</strong> to build your researcher toolkit.</p>
+      <div class="grid" id="methodsGrid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: WRITING STUDIO -->
+  <div id="tab-writing" class="tab-section hidden">
+    <div class="card">
+      <h2>3. Interactive Writing Practice Studio</h2>
+      <label><strong>Select Section / အပိုင်းကို ရွေးချယ်ပါ-</strong></label>
+      <select id="practiceSelect" onchange="loadWritingPrompt()"></select>
+      <div id="writingPromptBox" class="phil-quote"></div>
+      <label><strong>Your Draft (English or Burmese) / သင့်အရေးအသား-</strong></label>
+      <textarea id="writingInput" placeholder="Write your thesis proposal paragraph here..."></textarea>
+      <button class="btn" onclick="evaluateWriting()">✅ Check Writing Goal (+20 pts)</button>
+      <button class="btn btn-outline" onclick="showSampleAnswer()">💡 View M.A. Sample Answer</button>
+      <div id="writingFeedback" class="feedback"></div>
+      <div id="sampleBox" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- TAB 4: QUIZ ARENA -->
+  <div id="tab-quiz" class="tab-section hidden">
+    <div class="card">
+      <h2>4. Methodology & Philosophy Quiz Arena</h2>
+      <p>Correct: <strong>+5 points</strong> | Wrong: <strong>-2 points</strong>. 10 questions covering proposal structure, research techniques, and philosophy.</p>
+      <div class="progress-wrap"><div class="progress-bar" id="quizProgress"></div></div>
+      <p style="font-size:0.86rem; color:var(--muted); margin-top:6px;">Question <span id="qNum">1</span> of <span id="qTotal">10</span></p>
+      <div id="quizContainer"></div>
+      <div id="quizFeedback" class="feedback"></div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-accent" onclick="nextQuestion()">Next Question →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: REWARDS -->
+  <div id="tab-rewards" class="tab-section hidden">
+    <div class="card">
+      <h2>5. Bouquets & Academic Certificates</h2>
+      <p>Earn a <strong>💐 Bouquet</strong> every <strong>100 points</strong> and unlock your <strong>M.A. Readiness Certificate</strong> at <strong>500 points</strong>.</p>
+      <div id="bouquetShelf" style="font-size:2rem; margin:16px 0; min-height:48px;"></div>
+      <div class="cert-box" id="certArea">
+        <h3 style="color:var(--primary); margin:0;">Certificate of Philosophical Research</h3>
+        <p style="margin:8px 0;">Reach <strong>500 points</strong> to unlock your personalized Certificate!</p>
+        <p id="certProgressText" style="color:var(--muted); font-size:0.9rem;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+let score = 0;
+let completedSteps = new Set();
+let learnedMethods = new Set();
+let qIndex = 0;
+let answeredCurrent = false;
+
+const roadmapData = [
+  { id: 1, level: "Level 1: Beginner", title: "1. Working Title & Curiosity",
+    en: "Turn a broad interest into a sharp, researchable title containing your key concepts and scope.",
+    mm: "စိတ်ဝင်စားမှုတစ်ခုကို အဓိကသဘောတရားနှင့် နယ်ပယ်ပါဝင်သော တိကျပြတ်သားသည့် ခေါင်းစဉ်အဖြစ် ပြောင်းလဲပါ။" },
+  { id: 2, level: "Level 2: Elementary", title: "2. Background & Context",
+    en: "Explain why your question matters historically and today, connecting theory to real human life.",
+    mm: "သင့်မေးခွန်းသည် သမိုင်းကြောင်းအရရော ယနေ့ခေတ်တွင်ပါ အဘယ်ကြောင့် အရေးကြီးကြောင်း လူ့ဘဝနှင့် ချိတ်ဆက်ရှင်းပြပါ။" },
+  { id: 3, level: "Level 3: Intermediate", title: "3. Problem Statement & Gap",
+    en: "Highlight what prior scholarship missed or left contradictory to justify your original study.",
+    mm: "ယခင်ပညာရှင်များ မလေ့လာရသေးသော သို့မဟုတ် အငြင်းပွားဖွယ်ကျန်နေသော ကွက်လပ် (Research Gap) ကို ထောက်ပြပါ။" },
+  { id: 4, level: "Level 4: Upper-Int.", title: "4. Questions & Objectives",
+    en: "Draft 1 central question and 2–3 sub-questions paired with measurable action verbs (examine, compare, evaluate).",
+    mm: "အဓိကမေးခွန်း ၁ ခုနှင့် မေးခွန်းခွဲ ၂-၃ ခုကို ရည်ရွယ်ချက်ပြကြိယာများ (ဆန်းစစ်ရန်၊ နှိုင်းယှဉ်ရန်၊ အကဲဖြတ်ရန်) ဖြင့် တွဲဖက်ရေးပါ။" },
+  { id: 5, level: "Level 5: Pre-M.A.", title: "5. Literature Review & Framework",
+    en: "Synthesize existing scholars by themes—not book reports—and establish your theoretical lens.",
+    mm: "ယခင်စာအုပ်များကို အကျဉ်းချုပ်ရုံမဟုတ်ဘဲ ခေါင်းစဉ်အလိုက် ပေါင်းစပ်သုံးသပ်ပြီး သီအိုရီဆိုင်ရာ မှန်ဘီလူး (Framework) တည်ဆောက်ပါ။" },
+  { id: 6, level: "Level 6: M.A. Level", title: "6. Methodology, Ethics & Timeline",
+    en: "Justify how you will gather and analyze texts/data, address ethics, and map a realistic schedule.",
+    mm: "အချက်အလက်/စာသားများကို မည်သို့ခွဲခြမ်းစိတ်ဖြာမည်၊ ကျင့်ဝတ်ကို မည်သို့လိုက်နာမည်နှင့် အချိန်ဇယားကို တိကျစွာ ဖော်ပြပါ။" }
+];
+
+const methodsData = [
+  { id: 101, tag: "Core Design", title: "Qualitative vs. Quantitative vs. Mixed",
+    en: "Qualitative explores meaning, texts, and lived experience. Quantitative measures numbers, correlations, and surveys. Mixed Methods combines both.",
+    mm: "Qualitative (အရည်အသွေး) သည် အဓိပ္ပာယ်၊ စာသားနှင့် အတွေ့အကြုံကို လေ့လာသည်။ Quantitative (အရေအတွက်) သည် ကိန်းဂဏန်းနှင့် စစ်တမ်းများကို တိုင်းတာသည်။ Mixed သည် နှစ်မျိုးလုံးကို ပေါင်းစပ်သည်။",
+    ex: "Example: Philosophy usually uses Qualitative textual design, while sociology may mix surveys + interviews." },
+  { id: 102, tag: "Textual Technique", title: "Close Reading & Textual Analysis",
+    en: "Systematically analyzing primary texts—word choices, metaphors, argument structure, and hidden assumptions.",
+    mm: "မူရင်းကျမ်းစာများ (Primary Texts) ထဲက စကားလုံးရွေးချယ်မှု၊ တင်စားမှု၊ အကြောင်းပြချက်ဖွဲ့စည်းပုံနှင့် ဖုံးကွယ်နေသော ယူဆချက်များကို စနစ်တကျ ခွဲခြမ်းစိတ်ဖြာနည်း။",
+    ex: "Example: Analyzing how Camus uses the metaphor of Sisyphus to define lucid freedom." },
+  { id: 103, tag: "Comparative Technique", title: "Comparative Hermeneutics",
+    en: "Interpreting two philosophical or literary traditions side by side while respecting each culture's historical context.",
+    mm: "ဒဿန သို့မဟုတ် စာပေအစဉ်အလာ နှစ်ခုကို ယဉ်ကျေးမှုနောက်ခံ မပျက်စေဘဲ ယှဉ်တွဲအနက်ဖွင့် နှိုင်းယှဉ်လေ့လာနည်း။",
+    ex: "Example: Comparing Aristotelian eudaimonia with Buddhist mindfulness without forcing them to be identical." },
+  { id: 104, tag: "Logical Technique", title: "Conceptual & Logical Analysis",
+    en: "Breaking down abstract concepts (freedom, justice, envy, happiness) into clear definitions and testing arguments for validity.",
+    mm: "လွတ်လပ်မှု၊ တရားမျှတမှု၊ မနာလိုမှု စသည့် စိတ်ကူးသဘောတရားများကို တိကျစွာ အဓိပ္ပာယ်ဖွင့်ပြီး ယုတ္တိဗေဒ ခိုင်မာမှု ရှိမရှိ စစ်ဆေးနည်း။",
+    ex: "Example: Distinguishing 'envy' (malicious desire) from 'admiration' (inspirational respect)." },
+  { id: 105, tag: "Interpretive Technique", title: "Phenomenology",
+    en: "Describing how human consciousness directly experiences a phenomenon (e.g., anxiety, hope, exile) before applying abstract theories.",
+    mm: "စိတ်အတွင်း၌ စိုးရိမ်ပူပန်မှု၊ မျှော်လင့်ချက် သို့မဟုတ် အထီးကျန်မှု စသည့် အတွေ့အကြုံများကို တိုက်ရိုက် ခံစားသိမြင်ပုံအတိုင်း စူးစမ်းလေ့လာနည်း။",
+    ex: "Example: Examining lived experiences of alienation among newly arrived migrants." },
+  { id: 106, tag: "Empirical Technique", title: "Interviews & Thematic Analysis",
+    en: "Collecting spoken stories through semi-structured interviews, transcribing them, coding patterns, and grouping findings into themes.",
+    mm: "အင်တာဗျူးများမှ အချက်အလက်ကောက်ယူပြီး စကားသံများကို စာသားပြောင်းကာ ကုဒ် (Code) သတ်မှတ်၍ အဓိကအကြောင်းအရာခေါင်းစဉ် (Themes) များ ခွဲထုတ်နည်း။",
+    ex: "Example: Coding 12 student interviews into themes like 'academic resilience' and 'belonging'." },
+  { id: 107, tag: "Review Technique", title: "Literature Matrix & Synthesis",
+    en: "Using a table (Author | Year | Method | Key Claim | Gap) to spot debates and agreements across sources instantly.",
+    mm: "စာရေးသူ၊ ခုနှစ်၊ နည်းလမ်း၊ အဓိကအဆိုနှင့် ကွက်လပ်များကို ဇယားကွက် (Matrix) ဖြင့် စုစည်းပြီး ပညာရှင်များကြားက သဘောတူ/ကွဲလွဲချက်ကို အလွယ်တကူ ရှာဖွေနည်း။",
+    ex: "Example: Group 10 papers by 'Agree', 'Disagree', and 'Unexplored' columns." },
+  { id: 108, tag: "Integrity Technique", title: "Research Ethics & Citation Control",
+    en: "Protecting participant privacy (informed consent), avoiding plagiarism, citing primary sources accurately (APA/MLA/Chicago).",
+    mm: "ပါဝင်သူများ၏ ကိုယ်ရေးလုံခြုံမှုကို ကာကွယ်ခြင်း၊ စာခိုးချမှု (Plagiarism) ရှောင်ရှားခြင်းနှင့် APA/MLA/Chicago စနစ်ဖြင့် တိကျစွာ ကိုးကားခြင်း။",
+    ex: "Example: Always cite page numbers for direct quotes and verify every secondary reference." }
+];
+
+const writingPrompts = [
+  {
+    title: "Beginner: Working Title + Focus",
+    promptEn: "Write a focused thesis title and a 1-sentence reason explaining why the topic matters.",
+    promptMm: "တိကျသော ခေါင်းစဉ်တစ်ခုနှင့် ထိုအကြောင်းအရာ အရေးကြီးသည့် အကြောင်းပြချက် ဝါကျ ၁ ကြောင်း ရေးပါ။",
+    sample: "Title: Envy and Eudaimonia: Re-evaluating Happiness in Aristotle and Modern Psychology. This study matters because social comparison increasingly undermines long-term well-being.",
+    keywords: ["title", "study", "matter", "happiness", "envy", "aristotle", "important", "အရေးကြီး", "ခေါင်းစဉ်"]
+  },
+  {
+    title: "Intermediate: Literature Gap & Problem Statement",
+    promptEn: "Write a problem statement contrasting what scholars HAVE studied with what they have NOT yet explored.",
+    promptMm: "ပညာရှင်များ လေ့လာပြီးသားအချက်နှင့် မလေ့လာရသေးသော ကွက်လပ် (Gap) ကို နှိုင်းယှဉ်ရေးသားပါ။",
+    sample: "While extensive research analyzes Albert Camus's absurdism within European existentialism, limited scholarly attention examines how his ethic of lucid revolt intersects with Eastern contemplative philosophy.",
+    keywords: ["while", "although", "however", "gap", "limited", "few", "camus", "သော်လည်း", "ကွက်လပ်"]
+  },
+  {
+    title: "M.A. Level: Methodology & Technique Justification",
+    promptEn: "Name at least TWO research techniques (e.g., textual analysis, comparative hermeneutics, conceptual analysis) and explain WHY you chose them.",
+    promptMm: "သုတေသန တက္ကနစ် အနည်းဆုံး ၂ ခု (ဥပမာ - Textual Analysis, Comparative Hermeneutics) ကို ရွေးချယ်ပြီး ဘာကြောင့် သုံးရကြောင်း ရှင်းပြပါ။",
+    sample: "This thesis employs close textual analysis to unpack the primary arguments in Camus's essays alongside comparative hermeneutics to avoid reducing Eastern concepts to Western categories.",
+    keywords: ["textual", "hermeneutics", "conceptual", "analysis", "phenomenology", "thematic", "because", "နည်းလမ်း", "ခွဲခြမ်း"]
+  }
+];
+
+const quizData = [
+  { q: "Which technique breaks abstract ideas like 'justice' or 'envy' into precise definitions?\n('တရားမျှတမှု' သို့မဟုတ် 'မနာလိုမှု' စသည့် သဘောတရားများကို တိကျစွာ အဓိပ္ပာယ်ဖွင့်သည့် တက္ကနစ်မှာ)",
+    opts: ["Conceptual Analysis", "Random Sampling", "Linear Regression", "Survey Counting"], ans: 0,
+    exp: "Conceptual analysis clarifies abstract philosophical terms and tests logical coherence." },
+  { q: "What is the main advantage of a Literature Review Matrix?\n(Literature Matrix ဇယားကွက် သုံးခြင်း၏ အဓိက အားသာချက်မှာ)",
+    opts: ["It makes the bibliography longer", "It helps spot themes, debates, and research gaps quickly", "It replaces primary texts", "It writes your conclusion automatically"], ans: 1,
+    exp: "A matrix organizes scholars side by side so you can synthesize instead of summarize." },
+  { q: "Comparative Hermeneutics requires researchers to:\n(Comparative Hermeneutics နည်းလမ်းတွင် သုတေသီသည်)",
+    opts: ["Force two traditions to have identical meanings", "Interpret each tradition faithfully within its own context", "Ignore historical background", "Translate only modern blogs"], ans: 1,
+    exp: "Respecting historical and cultural context prevents superficial comparisons." },
+  { q: "In Thematic Analysis of interviews, 'coding' means:\n(အင်တာဗျူးများကို Thematic Analysis လုပ်ရာတွင် 'Coding' ဆိုသည်မှာ)",
+    opts: ["Building a mobile app", "Labeling recurring ideas/patterns inside transcripts", "Hiding participant names forever without consent", "Deleting long answers"], ans: 1,
+    exp: "Coding tags meaningful segments of text so broader themes can emerge." },
+  { q: "Which research design focuses on lived human experience of a phenomenon (e.g., grief or exile)?\n(လူသားတို့၏ တိုက်ရိုက်ခံစားမှု အတွေ့အကြုံကို လေ့လာသည့် နည်းလမ်းမှာ)",
+    opts: ["Phenomenology", "Statistical Modeling", "Lab Experiment", "Archival Pricing"], ans: 0,
+    exp: "Phenomenology examines consciousness and lived experience directly." },
+  { q: "What is a 'Primary Source' in a Philosophy thesis?\n(ဒဿန သုတေသနတွင် 'Primary Source' ဆိုသည်မှာ)",
+    opts: ["Wikipedia summary", "Original work written by the philosopher (e.g., Camus's The Myth of Sisyphus)", "A friend's class notes", "A book review blog"], ans: 1,
+    exp: "Primary sources are the original texts you analyze directly." },
+  { q: "Which phrase best signals a Research Gap?\n(Research Gap ကို အကောင်းဆုံး ညွှန်ပြသည့် စကားစုမှာ)",
+    opts: ["Everyone knows everything about this", "While prior studies examine X, little attention addresses Y", "This topic is very nice", "I like this philosopher a lot"], ans: 1,
+    exp: "Contrastive transitions ('While...', 'However...') clearly establish what is missing." },
+  { q: "Informed Consent belongs to which part of research?\n(Informed Consent သည် သုတေသန၏ မည်သည့်အပိုင်းနှင့် သက်ဆိုင်သနည်း)",
+    opts: ["Research Ethics", "Typography", "Page Margins", "Title Styling"], ans: 0,
+    exp: "Participants must voluntarily agree after understanding how their data will be used." },
+  { q: "Quantitative research primarily works with:\n(Quantitative သုတေသနသည် အဓိကအားဖြင့် မည်သည့်အရာဖြင့် အလုပ်လုပ်သနည်း)",
+    opts: ["Metaphors and poetry", "Numerical data and statistical patterns", "Personal diary reflections only", "Historical myths"], ans: 1,
+    exp: "Quantitative designs measure variables numerically to test hypotheses." },
+  { q: "Aristotle's 'Eudaimonia' refers to:\n(အရစ္စတိုတယ်၏ 'Eudaimonia' ဆိုသည်မှာ)",
+    opts: ["Short-term pleasure", "Human flourishing through virtue and reason", "Political fame", "Material luck"], ans: 1,
+    exp: "Eudaimonia means living well and fulfilling human potential virtuously." }
+];
+
+function updateStats() {
+  document.getElementById('scoreDisplay').textContent = score;
+  const bouquets = Math.floor(Math.max(0, score) / 100);
+  const certs = Math.floor(Math.max(0, score) / 500);
+  document.getElementById('bouquetDisplay').textContent = bouquets;
+  document.getElementById('certDisplay').textContent = certs;
+
+  let rank = "Novice Thinker";
+  if (score >= 500) rank = "M.A. Research Scholar";
+  else if (score >= 280) rank = "Methodology Specialist";
+  else if (score >= 120) rank = "Analytical Philosopher";
+  else if (score >= 40) rank = "Curious Inquirer";
+  document.getElementById('rankDisplay').textContent = rank;
+
+  document.getElementById('bouquetShelf').textContent =
+    bouquets > 0 ? "💐 ".repeat(bouquets) : "Earn 100 points to unlock your first Philosophy Bouquet!";
+
+  const certArea = document.getElementById('certArea');
+  if (certs >= 1) {
+    certArea.innerHTML = `
+      <h3 style="color:#b87b33; margin:0; font-size:1.45rem;">🏆 OFFICIAL M.A. READINESS CERTIFICATE</h3>
+      <p style="margin:10px 0; font-size:1.05rem;">Awarded for achieving <strong>${score} Points</strong> in <em>Thesis Proposal Master: Methodology & Techniques</em>.</p>
+      <p style="font-style:italic; color:#1f3c42;">“Sapere aude — Dare to know.”</p>
+    `;
+  } else {
+    document.getElementById('certProgressText').textContent =
+      `Current Progress: ${Math.max(0, score)} / 500 points (${Math.min(100, Math.round(Math.max(0, score)/5))}%).`;
+  }
+}
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.remove('hidden');
+  btn.classList.add('active');
+}
+
+function renderRoadmap() {
+  document.getElementById('roadmapGrid').innerHTML = roadmapData.map(item => `
+    <div class="item-box">
+      <div>
+        <span class="badge">${item.level}</span>
+        <h3>${item.title}</h3>
+        <p style="margin:4px 0; font-size:0.93rem;">${item.en}</p>
+        <p class="mm">${item.mm}</p>
+      </div>
+      <button class="btn" style="margin-top:10px;" onclick="completeStep(${item.id}, this)">
+        ${completedSteps.has(item.id) ? "✅ Completed (+10)" : "Mark Step Complete (+10 pts)"}
+      </button>
+    </div>
+  `).join('');
+}
+
+function completeStep(id, btn) {
+  if (!completedSteps.has(id)) {
+    completedSteps.add(id);
+    score += 10;
+    btn.textContent = "✅ Completed (+10)";
+    updateStats();
+  }
+}
+
+function renderMethods() {
+  document.getElementById('methodsGrid').innerHTML = methodsData.map(m => `
+    <div class="item-box">
+      <div>
+        <span class="badge badge-accent">${m.tag}</span>
+        <h3>${m.title}</h3>
+        <p style="margin:4px 0; font-size:0.92rem;">${m.en}</p>
+        <p class="mm">${m.mm}</p>
+        <div class="example-box">${m.ex}</div>
+      </div>
+      <button class="btn" style="margin-top:10px;" onclick="learnMethod(${m.id}, this)">
+        ${learnedMethods.has(m.id) ? "✅ Mastered (+15)" : "Mark Learned (+15 pts)"}
+      </button>
+    </div>
+  `).join('');
+}
+
+function learnMethod(id, btn) {
+  if (!learnedMethods.has(id)) {
+    learnedMethods.add(id);
+    score += 15;
+    btn.textContent = "✅ Mastered (+15)";
+    updateStats();
+  }
+}
+
+function initWriting() {
+  const sel = document.getElementById('practiceSelect');
+  sel.innerHTML = writingPrompts.map((p, i) => `<option value="${i}">${p.title}</option>`).join('');
+  loadWritingPrompt();
+}
+
+function loadWritingPrompt() {
+  const p = writingPrompts[document.getElementById('practiceSelect').value];
+  document.getElementById('writingPromptBox').innerHTML = `<strong>EN:</strong> ${p.promptEn}<br><strong>MM:</strong> ${p.promptMm}`;
+  document.getElementById('writingFeedback').classList.remove('show');
+  document.getElementById('sampleBox').classList.remove('show');
+}
+
+function evaluateWriting() {
+  const p = writingPrompts[document.getElementById('practiceSelect').value];
+  const text = document.getElementById('writingInput').value.trim().toLowerCase();
+  const fb = document.getElementById('writingFeedback');
+  if (text.length < 30) {
+    fb.innerHTML = "⚠️ Please write at least a complete sentence (30+ characters) so your draft can be evaluated.";
+    fb.classList.add('show');
+    return;
+  }
+  const matches = p.keywords.filter(k => text.includes(k));
+  score += 20;
+  updateStats();
+  fb.innerHTML = `🎉 <strong>Draft evaluated! (+20 pts earned)</strong><br>
+    • Length: ${text.length} characters<br>
+    • Key research terms detected: <strong>${matches.length > 0 ? matches.join(', ') : 'Try adding terms like "textual analysis", "gap", or "aims to".'}</strong>`;
+  fb.classList.add('show');
+}
+
+function showSampleAnswer() {
+  const p = writingPrompts[document.getElementById('practiceSelect').value];
+  const box = document.getElementById('sampleBox');
+  box.innerHTML = `<strong>M.A. Level Sample:</strong><br>${p.sample}`;
+  box.classList.add('show');
+}
+
+function renderQuiz() {
+  const item = quizData[qIndex];
+  answeredCurrent = false;
+  document.getElementById('qNum').textContent = qIndex + 1;
+  document.getElementById('qTotal').textContent = quizData.length;
+  document.getElementById('quizProgress').style.width = `${((qIndex + 1) / quizData.length) * 100}%`;
+  document.getElementById('quizFeedback').classList.remove('show');
+  document.getElementById('quizContainer').innerHTML = `
+    <p style="font-weight:600; white-space:pre-line; font-size:1.03rem;">${item.q}</p>
+    ${item.opts.map((opt, idx) => `<button class="quiz-option" onclick="selectAnswer(${idx}, this)">${opt}</button>`).join('')}
+  `;
+}
+
+function selectAnswer(idx, btn) {
+  if (answeredCurrent) return;
+  answeredCurrent = true;
+  const item = quizData[qIndex];
+  const fb = document.getElementById('quizFeedback');
+  if (idx === item.ans) {
+    btn.classList.add('correct');
+    score += 5;
+    fb.innerHTML = `✅ <strong>Correct! (+5 points)</strong> ${item.exp}`;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.quiz-option')[item.ans].classList.add('correct');
+    score -= 2;
+    fb.innerHTML = `❌ <strong>Not quite (-2 points).</strong> ${item.exp}`;
+  }
+  fb.classList.add('show');
+  updateStats();
+}
+
+function nextQuestion() {
+  qIndex = (qIndex + 1) % quizData.length;
+  renderQuiz();
+}
+
+renderRoadmap();
+renderMethods();
+initWriting();
+renderQuiz();
+updateStats();
+</script>
+</body>
+</html>
